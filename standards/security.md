@@ -10,7 +10,7 @@ Agent configuration is executable influence over a tool-enabled system. Treat sk
 - Do not run a script merely because a skill mentions it. Confirm that it is relevant and safe in the current environment.
 - Prefer small, inspectable scripts over opaque installers.
 - Recheck skills when their source or revision changes.
-- GitHub explicitly warns that skills are not verified by GitHub and may contain prompt injections or malicious scripts. Preview and inspect a skill before installing it.
+- GitHub explicitly warns that skills are not verified by GitHub and may contain prompt injections, hidden instructions, or malicious scripts. Preview a skill with gh skill preview and inspect its contents before installing it.
 
 ## Instructions and prompt injection
 
