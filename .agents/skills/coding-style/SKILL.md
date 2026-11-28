@@ -9,11 +9,15 @@ Apply the user's preferences without overriding a project's explicit requirement
 
 ## Before editing
 
-1. Read ../../standards/coding/README.md.
-2. Read ../../standards/coding/general.md and ../../standards/coding/commenting.md.
-3. Read the language-specific profile when one exists.
+Resolve the standards references relative to this skill directory:
+
+1. First check ../../standards/ for the standards directory. This is the location used by the personal Codex installation.
+2. If it is not present, check ../../../standards/. This is the location when the skill is loaded from a repository's .agents/skills/ or .claude/skills/ directory.
+3. Read the coding README, general preferences, commenting conventions, and the relevant language profile.
 4. Inspect nearby source files and follow the current repository's conventions.
 5. Read the applicable project AGENTS.md files.
+
+If neither standards location exists, do not invent the contents. Use the current repository's documented conventions or ask when a material preference is unclear.
 
 ## Apply the standards
 

@@ -29,13 +29,12 @@ The links below are the primary documentation and examples used to establish the
 
 - [OpenAI: Harness engineering](https://openai.com/index/harness-engineering/) — repository knowledge as a source of truth, progressive disclosure, enforceable feedback loops, and avoiding monolithic instruction files.
 - [OpenAI: Using skills to accelerate OSS maintenance](https://developers.openai.com/blog/skills-agents-sdk) — practical use of repository-local skills, AGENTS.md, scripts, and GitHub Actions.
-- [OpenAI: Iterating development workflows with Codex](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex) — an example of a small repository harness and optional planning artifacts.
+- [OpenAI: Package your plugin](https://developers.openai.com/plugins/build/plugins) — current packaging model for distributing skills and optional MCP or hook components.
 
 ## Security
 
 - [OpenAI: MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) — approval defaults, reviewing shared data, and choosing trusted servers.
-- [OpenAI: Security and privacy for plugins](https://developers.openai.com/plugins/guides/security-privacy) — least privilege, explicit consent, input validation, and data handling.
-- [Model Context Protocol: Specification](https://modelcontextprotocol.io/specification/2025-06-18) — protocol security considerations, consent, and tool safety.
+- [Model Context Protocol: Current specification](https://modelcontextprotocol.io/specification/2026-07-28) — protocol security principles covering user consent, data privacy, and tool safety.
 
 ## User coding examples inspected
 

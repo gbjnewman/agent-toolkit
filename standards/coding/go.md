@@ -1,6 +1,6 @@
 # Go conventions
 
-Evidence: the inspected media-acquisition source, its tests, and its README. This is an initial profile, not a claim that every Go project should use the same design.
+Evidence: the inspected media-acquisition source and its tests. This is an initial profile, not a claim that every Go project should use the same design.
 
 ## Formatting
 
