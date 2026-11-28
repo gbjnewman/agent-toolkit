@@ -38,7 +38,7 @@ The links below are the primary documentation and examples used to establish the
 
 - [GitHub Copilot CLI: Adding agent skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) — explicit warning that skills are not verified by GitHub and should be previewed before installation.
 - [OpenAI: MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) — approval defaults, reviewing shared data, and choosing trusted servers.
-- [Model Context Protocol: Current specification](https://modelcontextprotocol.io/specification/2026-07-28) — protocol security principles covering user consent, data privacy, and tool safety.
+- [Model Context Protocol: Security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) — MCP-specific attack vectors and mitigations, including local server compromise, consent, and SSRF.
 
 ## User coding examples inspected
 
