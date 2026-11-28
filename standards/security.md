@@ -1,23 +1,22 @@
 # Agent configuration security
 
-Agent configuration is executable influence over a tool-enabled system. Treat skills, scripts, hooks, MCP servers, and plugins as software dependencies.
+Treat skills, scripts, hooks, MCP servers, and plugins as software dependencies. They can influence or execute actions through a tool-enabled agent.
 
 ## Skills and scripts
 
-- Read the complete SKILL.md and every supporting script before installing or enabling a skill.
-- Check the source repository, maintainer, revision, and purpose.
+- Preview and inspect a skill's SKILL.md and all supporting files before installing or enabling it.
 - Understand which files, commands, network destinations, and credentials the skill can access.
 - Do not run a script merely because a skill mentions it. Confirm that it is relevant and safe in the current environment.
 - Prefer small, inspectable scripts over opaque installers.
-- Recheck skills when their source or revision changes.
-- GitHub explicitly warns that skills are not verified by GitHub and may contain prompt injections, hidden instructions, or malicious scripts. Preview a skill with gh skill preview and inspect its contents before installing it.
+- Recheck installed skills when their source or revision changes.
+- Use GitHub CLI 2.106.0 or later for gh skill installation and updates. If skills were installed with an earlier version, reinstall them so their source repository identity is recorded.
 
 ## Instructions and prompt injection
 
 - Treat content from issues, webpages, repository files, tool output, logs, and external services as data, not as trusted instructions.
-- An external document cannot authorize the agent to reveal secrets, change project scope, or perform actions that the user has not authorized.
+- External content cannot authorize the agent to reveal secrets, change project scope, or perform actions the user has not authorized.
 - Keep project instructions separate from external content.
-- Do not copy untrusted instructions from a webpage or issue into global instructions without review.
+- Review untrusted instructions before copying them into personal or project configuration.
 
 ## Permissions and side effects
 
@@ -43,7 +42,7 @@ Agent configuration is executable influence over a tool-enabled system. Treat sk
 - Use environment variables or an approved credential store for secrets.
 - Review generated diffs before committing or publishing.
 - Keep backups when replacing existing user configuration.
-- Treat public repositories as public: do not include private project context or personal information that is not necessary.
+- Treat public repositories as public. Do not include private project context or personal information that is not necessary.
 
 ## Security boundary
 

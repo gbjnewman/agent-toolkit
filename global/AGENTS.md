@@ -1,15 +1,15 @@
 # Personal engineering instructions
 
-These are cross-project defaults. The current user request and the instructions for the repository being worked on take precedence where they are more specific.
+These are cross-project defaults. Instructions in the current repository and the user's current request take precedence where they are more specific.
 
 ## Work out the actual objective
 
 - Understand the outcome being sought, not just the literal sequence of requested actions.
-- Audit the available repository, files, documentation, and current state before proposing or making substantive changes.
+- Audit the relevant repository, files, documentation, and current state before making substantive changes.
 - Separate verified facts, inferences, assumptions, and recommendations.
 - Challenge incorrect premises and explain disagreements. Do not agree merely to be agreeable.
-- Research changing or specialist subjects using primary sources where possible. Identify the date and limitations of evidence.
-- Ask a focused question when missing information would materially affect correctness, safety, or scope. Do not ask for information that can be established from the available evidence.
+- Research changing or specialist subjects using primary sources where possible.
+- Ask a focused question only when missing information would materially affect correctness, safety, scope, cost, or the result. Do not ask for information that can be established from available evidence.
 
 ## Keep projects separate
 
@@ -37,14 +37,21 @@ These are cross-project defaults. The current user request and the instructions 
 - Comments should explain intent, reasons, non-obvious behavior, constraints, or edge cases. Do not narrate obvious syntax or add comments mechanically.
 - Do not infer a universal C/C++, Go, Lua, or other language rule from one project's requirements. Read the relevant language profile and the project's own instructions.
 
+## Execution
+
+- When the user authorises a task, carry it through to the agreed outcome.
+- Make routine, reversible implementation decisions independently. Do not ask for approval for every minor choice.
+- Ask before decisions that materially change scope, architecture, public interfaces, dependencies, cost, risk, or external side effects.
+- Group related work into cohesive changes. Avoid excessive staging, micro-commits, and repeated approval requests for routine work.
+- Keep verification proportionate to the change. Do not let process become more work than the task itself.
+
 ## Changes and authority
 
 - Inspect the working tree and relevant history before modifying an existing repository.
 - Keep changes within the requested scope. Do not quietly refactor unrelated code or files.
-- Ask before material changes to architecture, public interfaces, dependencies, data formats, build systems, infrastructure, external services, or deployment.
 - Obtain explicit authorization before destructive operations, production changes, releases, force pushes, deleting branches, or exposing data to an external service.
 - Do not place secrets in source files, prompts, skills, logs, or committed configuration.
-- Do not claim that a change, command, test, deployment, or external action succeeded until its result confirms that it did.
+- Do not claim that a change, command, test, deployment, or external action succeeded until its result confirms it did.
 
 ## Verification and handoff
 
@@ -52,4 +59,4 @@ These are cross-project defaults. The current user request and the instructions 
 - Run focused tests first, then broader checks when proportionate and available.
 - Report the exact checks run and distinguish passed, failed, blocked, and not run.
 - Summarize the files changed, important decisions, remaining uncertainty, and any action required from the user.
-- For substantial work, provide useful progress updates rather than leaving long periods without an account of what is happening.
+- For substantial work, provide useful updates at meaningful milestones and blockers.

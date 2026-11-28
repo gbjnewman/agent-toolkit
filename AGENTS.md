@@ -2,35 +2,31 @@
 
 ## Purpose
 
-This repository contains personal instructions, engineering standards, and distributable skills for AI coding agents. It is configuration and documentation, not an application.
+This repository contains personal instructions, coding preferences, and reusable skills for AI coding agents. Treat its files as the current configuration.
 
-## Keep the layers separate
+## Structure
 
-- **global/AGENTS.md** contains personal working agreements intended to apply across projects.
-- **standards/** contains the longer reference material behind those agreements.
-- **skills/** contains standalone Agent Skills packages intended for installation and publication.
-- **templates/AGENTS.md** is a starting point for project-specific instruction files.
-- This root **AGENTS.md** governs work on this repository only.
+- **global/AGENTS.md** contains personal working instructions for use across projects.
+- **standards/** contains supporting instructions and reference material.
+- **skills/** contains reusable, distributable Agent Skills.
+- **templates/AGENTS.md** is a starting point for project-specific instructions.
+- **install/** contains the Codex global-instructions installer.
+- This root **AGENTS.md** applies only when working in this repository.
 
-Do not move project-specific requirements into the global instructions. Do not copy decisions from one of the user's other repositories into this repository unless they are genuinely general preferences.
+## Rules
 
-## Editing rules
-
-- Inspect the existing file and its references before changing it.
-- Distinguish observed conventions from inferred preferences and unconfirmed assumptions.
-- Keep the always-loaded instructions concise. Put detailed procedures in skills or reference documents.
-- Keep skills focused. Each skill must have valid YAML frontmatter with a name matching its directory and a useful description.
-- Keep each distributable skill self-contained. Supporting files must live inside that skill's directory and be referenced relative to its SKILL.md.
-- Verify links, file paths, and installation destinations after changing them.
+- Keep the toolkit self-contained. Do not link to or depend on files in other repositories.
+- Keep current preferences and instructions in their relevant files. Do not add provenance records, research logs, or change histories.
+- Keep global preferences separate from project-specific requirements.
+- Keep always-loaded instructions concise. Put task-specific procedures in skills.
+- Keep each skill self-contained. Supporting files must live inside that skill's directory and be referenced relative to its SKILL.md.
+- Follow the existing arrangement unless there is a concrete reason to change it.
 - Do not add hooks, MCP servers, plugins, custom subagents, or orchestration without a concrete use case and explicit approval.
 - Never add credentials, tokens, passwords, private data, or machine-specific paths.
 
 ## Validation
 
-For changes to skills, check the Agent Skills frontmatter requirements and test both a request that should activate the skill and one that should not.
-
-Use GitHub CLI's gh skill publish --dry-run to validate the distributable skill collection when GitHub CLI 2.90.0 or later is available. This command is currently in preview.
-
-For changes to the Codex instruction installer, inspect the PowerShell script and preview it with -WhatIf on Windows PowerShell before using it to change the user's home directory.
-
-Do not claim a check passed unless it was actually run. Report checks that were not run.
+- For skill changes, check the Agent Skills frontmatter and supporting-file paths.
+- Validate the collection with `gh skill publish --dry-run` using GitHub CLI 2.106.0 or later. This validates without publishing.
+- For changes to the Codex installer, inspect the PowerShell script and preview it with `-WhatIf` on Windows before using it to change the user's home directory.
+- Do not claim a check passed unless it was actually run. Report checks that were not run.

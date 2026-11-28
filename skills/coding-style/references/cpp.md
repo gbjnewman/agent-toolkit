@@ -1,26 +1,17 @@
-# C and C++ observations
+# C and C++
 
-Evidence: limited. The inspected sample is sdl3_app_base/code/main.cpp, a small SDL window program. These observations are not enough to define a complete C++ architecture or design philosophy.
+## Formatting
 
-## Formatting observed
+- Use Allman-style braces: place the opening brace on a new line.
+- Prefer tabs for indentation unless the project already uses another consistent convention.
+- Use descriptive names. Follow the project's naming and capitalization conventions rather than imposing one universal case style.
+- Break long function declarations, calls, and argument lists across lines when it improves readability.
+- Use section comments to separate major areas in longer files, not as decoration.
 
-- Four-space indentation.
-- Allman-style braces, with the opening brace on a new line.
-- Pointer declarations use the form Type *name.
-- Longer function calls place arguments on separate lines.
-- Names are generally descriptive; standard short names such as argc, argv, and event are used where conventional.
+## Design
 
-The inspected CMake file also uses uppercase section comments to separate major configuration areas.
-
-## What is not established
-
-This sample does not establish a universal preference for:
-
-- Object-oriented or procedural design.
-- RAII or manual resource management.
-- Header-only or single-translation-unit organisation.
-- A particular build system.
-- A particular memory-management strategy.
-- A particular module or dependency architecture.
-
-Keep such requirements in the relevant project's AGENTS.md. Do not transfer constraints from one C/C++ project to another without explicit instruction.
+- Keep implementations direct and understandable.
+- Prefer straightforward control flow over clever compression.
+- Do not introduce classes, inheritance, templates, or additional abstraction layers without a concrete reason.
+- Do not assume a universal preference for procedural or object-oriented design.
+- Memory management, RAII, ownership conventions, header organisation, translation-unit structure, and build systems are project decisions. Follow the current project's explicit requirements.

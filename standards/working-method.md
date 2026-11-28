@@ -1,6 +1,6 @@
 # Working method
 
-This document describes the preferred method for engineering work. It is a default process, not a requirement to turn every small change into a formal project.
+Use this as a default for engineering work, not as a reason to turn every small change into a formal process.
 
 ## 1. Establish the objective
 
@@ -9,17 +9,17 @@ Identify:
 - The result the user wants.
 - The scope of the current repository or workstream.
 - What must remain unchanged.
-- Any constraints, acceptance criteria, or external dependencies.
+- Any constraints or acceptance criteria.
 
 Do not assume that the latest sentence replaces all earlier requirements. Reconcile the current request with the relevant project context.
 
 ## 2. Audit before acting
 
-For an existing repository, inspect the relevant state before proposing a solution:
+For an existing repository, inspect the relevant state before making changes:
 
 - Current branch and working-tree changes.
 - Applicable AGENTS.md and other project instructions.
-- README and relevant design or decision documents.
+- README and relevant design documents.
 - Directory structure and the files involved.
 - Build configuration, dependencies, tests, and CI where relevant.
 - Recent changes when history could explain the current state.
@@ -28,14 +28,14 @@ Do not treat a plan or README as proof that the implementation matches it. Check
 
 ## 3. Establish evidence and uncertainty
 
-Classify important statements as:
+For important conclusions, distinguish:
 
 - **Verified:** directly supported by code, output, documentation, or a reliable source.
 - **Inferred:** the best explanation of available evidence, but not directly established.
 - **Assumed:** temporarily accepted because evidence is missing.
 - **Recommended:** a judgement about what should be done.
 
-Record material gaps. Ask the user only when a missing fact cannot reasonably be established and would change the decision.
+Ask the user only when a missing fact cannot reasonably be established and would change the decision.
 
 ## 4. Choose the smallest adequate approach
 
@@ -46,15 +46,15 @@ Record material gaps. Ask the user only when a missing fact cannot reasonably be
 - Keep optional improvements separate from required work.
 - Do not quietly broaden the task.
 
-For larger work, state the proposed stages and stop at the agreed boundary.
+## 5. Implement the authorised scope
 
-## 5. Implement in bounded steps
-
-- Make related changes together.
-- Keep changes reviewable.
+- Once the scope is authorised, complete it without seeking approval for routine, reversible implementation choices.
+- Make related changes together and keep them reviewable.
+- Do not split a small task into artificial stages or pause for approval between ordinary steps.
+- Avoid micro-commits. A commit should represent a coherent change, not each individual edit.
 - Preserve unrelated user modifications.
-- Avoid destructive commands and external side effects without authorization.
-- If implementation reveals a material assumption was wrong, stop and explain the issue rather than silently changing the objective.
+- Ask before material changes to architecture, public interfaces, dependencies, data formats, build systems, infrastructure, or external services.
+- If implementation reveals that a material assumption was wrong, explain the issue before changing the objective.
 
 ## 6. Verify behavior
 
@@ -86,5 +86,5 @@ For technical or factual research:
 - Prefer primary documentation, specifications, source code, and original research.
 - Use secondary commentary to add context, not to replace primary evidence.
 - Check publication dates and whether a source describes current behavior.
-- Distinguish a documented feature from an observed convention or an author's opinion.
+- Distinguish documented behavior from observed behavior and opinion.
 - Cite material claims and state important limitations.

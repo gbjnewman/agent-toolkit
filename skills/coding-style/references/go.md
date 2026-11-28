@@ -1,6 +1,4 @@
-# Go baseline
-
-This is a language baseline, not a personal Go style profile. There is not yet a representative user-authored Go code sample from which to infer personal conventions.
+# Go
 
 ## Formatting
 
@@ -8,13 +6,15 @@ This is a language baseline, not a personal Go style profile. There is not yet a
 - Use Go's standard formatting rather than manually imposing another indentation or alignment style.
 - Preserve the repository's existing file and package organisation.
 
-## Project conventions
+## Code conventions
 
-- Read the project's AGENTS.md and inspect nearby Go files before editing.
-- Follow the project's established package, naming, error-handling, and testing conventions.
-- Use standard Go idioms and the standard library where they are sufficient.
-- Do not infer a personal preference for panic, interfaces, generics, package layout, or test structure without better evidence.
+- Use standard Go naming and package conventions.
+- Prefer descriptive names while following normal Go conventions for receivers and short-lived local variables.
+- Return errors to the appropriate caller and handle them at the right boundary.
+- Do not use panic for ordinary, expected failure paths.
+- Prefer standard-library functionality when it is sufficient.
+- Follow the project's established package, error-handling, and testing conventions.
 
 ## Verification
 
-Use the test and build commands documented by the project. For ordinary Go module repositories, go test ./... is a useful broad test command when it matches the repository's layout and dependencies.
+Use the build and test commands documented by the project. For ordinary Go module repositories, go test ./... is a useful broad test command when it matches the repository's layout and dependencies.
