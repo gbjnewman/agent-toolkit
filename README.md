@@ -24,7 +24,7 @@ The root **AGENTS.md** applies only when an agent is working in this repository.
 | [code-review](skills/code-review/SKILL.md) | Review a proposed change for defects, regressions, and security problems | When asked to review a diff or pull request |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Inspect the final diff and run relevant checks | After implementation, or when asked whether a change works |
 
-Skills are loaded when relevant; they are not a collection of agents or personas.
+Compatible agents can discover and load these skills when relevant; activation behavior depends on the host. They are not a collection of agents or personas.
 
 ## Install personal instructions for Codex
 
