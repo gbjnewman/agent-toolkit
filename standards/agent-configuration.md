@@ -32,7 +32,7 @@ Use AGENTS.md for concise, durable instructions: project purpose, important path
 
 Codex supports a global file at ~/.codex/AGENTS.md (or CODEX_HOME/AGENTS.md) and repository-level files from the repository root down to the working directory. More specific instructions are added later in the instruction chain. Keep the global file concise because it is loaded across projects.
 
-Claude Code supports AGENTS.md directly in current versions, but its default selection behavior matters: when a CLAUDE.md or CLAUDE.local.md exists in the working directory or an ancestor, Claude reads the CLAUDE.md files instead of AGENTS.md unless configured otherwise. Direct AGENTS.md support requires Claude Code v2.1.277 or later. Check the active Project instructions setting.
+Claude Code supports AGENTS.md directly from v2.1.277, subject to session and settings behavior. For reliable support across current environments, use v2.1.281 or later and check the Project instructions setting. By default, Claude reads AGENTS.md only when there is no CLAUDE.md, .claude/CLAUDE.md, or CLAUDE.local.md in the working directory or an ancestor. A user-level ~/.claude/CLAUDE.md does not suppress project AGENTS.md loading.
 
 Gemini CLI uses GEMINI.md by default. Its context filename can be configured, including to AGENTS.md. Do not assume it reads AGENTS.md without that configuration.
 
@@ -44,37 +44,75 @@ Agent Skills is an open format. A skill is a directory containing a required SKI
 
 The required YAML frontmatter includes:
 
-- name: lowercase letters, numbers, and hyphens; it must match the skill directory name.
-- description: what the skill does and when it should be considered.
+- name: a unique identifier using lowercase letters, numbers, and single hyphens; it must match the skill directory name and satisfy the specification's length limit.
+- description: a concise description of what the skill does and when it should be considered.
 
 The description is a routing hint. Make it specific enough that the agent can distinguish relevant requests from unrelated ones. Put the actual procedure in the body. Keep detailed reference material in supporting files and load it only when needed.
 
-A common cross-tool location is .agents/skills/. Codex, Cursor, Gemini CLI, and GitHub Copilot support this location in documented contexts. Claude Code's native locations are .claude/skills/ and ~/.claude/skills/. The SKILL.md format is portable; installation paths and optional frontmatter features are not identical across tools.
+## Skill directory conventions
 
-## Current location matrix
+There are two related but different layouts:
+
+- In an ordinary application repository, project-local skills commonly live in .agents/skills/ (or the agent's tool-specific equivalent). These are discovered by that agent when it works in the project.
+- In a standalone skills repository intended for distribution, use a top-level skills/ directory with one directory per skill. This is the convention recognised by GitHub's gh skill install and gh skill publish commands.
+
+This repository is a standalone skills collection, so its distributable packages live under skills/. The top-level directory also makes the collection straightforward for humans to browse.
+
+## GitHub CLI: gh skill
+
+GitHub's CLI now provides commands to install, list, preview, update, search, validate, and publish Agent Skills.
+
+Examples:
+
+~~~powershell
+gh skill install gbjnewman/agent-toolkit --all --agent codex --scope user
+gh skill list
+gh skill update --all
+gh skill publish --dry-run
+~~~
+
+The install command can target a supported agent and either user or project scope. It supports Codex, Claude Code, Cursor, Gemini CLI, GitHub Copilot, and many other agent hosts. Use the documented host identifier, such as codex, claude-code, cursor, gemini-cli, or github-copilot.
+
+The gh skill command is currently in public preview and subject to change. GitHub's current documentation requires GitHub CLI 2.90.0 or later.
+
+The publish command validates skills and, when run without --dry-run, can add the agent-skills repository topic, create a version tag, and publish a GitHub release. It is a release operation, not merely a local validation command. Do not publish until a version and release are intended.
+
+## Current instruction locations
 
 These are documented locations, not a guarantee that every client, cloud session, or IDE surface reads every location.
 
-| Tool | Personal instructions | Project instructions | Personal skills | Project skills |
-|---|---|---|---|---|
-| Codex | ~/.codex/AGENTS.md (or CODEX_HOME/AGENTS.md) | AGENTS.md, including nested files | ~/.agents/skills/ | .agents/skills/ |
-| Claude Code | ~/.claude/CLAUDE.md | CLAUDE.md; AGENTS.md is supported subject to version and selection rules | ~/.claude/skills/ | .claude/skills/ |
-| Cursor | User Rules in Cursor settings | AGENTS.md or .cursor/rules/*.mdc | ~/.agents/skills/ or ~/.cursor/skills/ | .agents/skills/ or .cursor/skills/ |
-| Gemini CLI | ~/.gemini/GEMINI.md | GEMINI.md by default; configurable context filename | ~/.gemini/skills/ or ~/.agents/skills/ | .gemini/skills/ or .agents/skills/ |
-| GitHub Copilot CLI | ~/.copilot/copilot-instructions.md | AGENTS.md and .github/copilot-instructions.md | ~/.copilot/skills/ or ~/.agents/skills/ | .github/skills/ or .agents/skills/ |
+| Tool | Personal instructions | Project instructions |
+|---|---|---|
+| Codex | ~/.codex/AGENTS.md (or CODEX_HOME/AGENTS.md) | AGENTS.md, including nested files |
+| Claude Code | ~/.claude/CLAUDE.md | CLAUDE.md; AGENTS.md is supported subject to version and selection rules |
+| Cursor | User Rules in Cursor settings | AGENTS.md or .cursor/rules/*.mdc |
+| Gemini CLI | ~/.gemini/GEMINI.md | GEMINI.md by default; configurable context filename |
+| GitHub Copilot CLI | ~/.copilot/copilot-instructions.md | AGENTS.md and .github/copilot-instructions.md |
 
 For GitHub Copilot, support varies between the CLI, IDE, GitHub.com, and cloud agent. For Gemini, the default context filename is GEMINI.md. For Claude Code, the AGENTS.md selection rules and version matter. For Cursor, User Rules are configured in the product; they are not simply another universal Markdown file path.
+
+## Skills locations
+
+| Tool | Personal skills | Project skills |
+|---|---|---|
+| Codex | ~/.agents/skills/ | .agents/skills/ |
+| Claude Code | ~/.claude/skills/ | .claude/skills/ |
+| Cursor | ~/.agents/skills/ or ~/.cursor/skills/ | .agents/skills/ or .cursor/skills/ |
+| Gemini CLI | ~/.gemini/skills/ or ~/.agents/skills/ | .gemini/skills/ or .agents/skills/ |
+| GitHub Copilot | ~/.copilot/skills/ or ~/.agents/skills/ | .github/skills/ or .agents/skills/ |
+
+GitHub CLI's gh skill command can choose the destination for supported hosts, so use it rather than manually copying skills to each of these locations.
 
 ## Recommended arrangement for this toolkit
 
 1. Keep personal defaults in global/AGENTS.md.
 2. Keep each project's own facts and constraints in that project's AGENTS.md.
-3. Keep reusable workflows in .agents/skills/ using the open SKILL.md format.
-4. Keep longer reference material in standards/ and link to it from the relevant skill.
-5. Install personal skills into the tool's documented user-level skill directory.
-6. Add a tool-specific wrapper only when a real tool requires it.
+3. Keep distributable workflows in top-level skills/ using the open SKILL.md format.
+4. Keep skill references, scripts, and assets inside the relevant skill directory so the package remains self-contained.
+5. Use gh skill to install skills into the appropriate user or project location.
+6. Add a tool-specific instruction wrapper only when a real tool requires it.
 
-The Codex installer in this repository is deliberately limited to Codex. It installs the global instructions to CODEX_HOME/AGENTS.md, skills to ~/.agents/skills/, and the standards they reference to ~/.agents/standards/.
+The Codex PowerShell installer in this repository handles only the personal global AGENTS.md file. GitHub CLI handles skill installation and updates.
 
 ## When to add other mechanisms
 
@@ -92,7 +130,7 @@ Hooks can run shell commands at lifecycle events. They are useful for determinis
 
 ### MCP
 
-MCP connects the agent to external tools or data. Add a server only for a concrete use case. Prefer an official service-provider server, read its tool definitions, understand what data it receives, and grant the minimum access required. Start read-only where possible. Keep credentials outside the repository.
+MCP connects the agent to external tools or data. Add a server only for a concrete use case. Prefer an official service-provider server, read its tool definitions, understand what data it sends, and grant the minimum access required. Start read-only where possible. Keep credentials outside the repository.
 
 ### Plugins
 

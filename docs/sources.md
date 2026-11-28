@@ -22,17 +22,21 @@ The links below are the primary documentation and examples used to establish the
 - [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) — personal and project skill locations, invocation, and supporting files.
 - [Cursor: Agent Skills](https://cursor.com/docs/skills) — supported locations, progressive disclosure, and skill structure.
 - [VS Code: Use Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills) — supported skill locations by harness and verification guidance.
-- [GitHub Copilot: Add agent skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) — project and personal skill locations and frontmatter requirements.
+- [GitHub Copilot CLI: Add agent skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) — project and personal skill locations and frontmatter requirements.
+- [GitHub Copilot: Add agent skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) — skills across Copilot surfaces and GitHub CLI support.
 - [Gemini CLI: Agent Skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) — discovery tiers, aliases, activation, and consent.
+- [GitHub CLI: gh skill](https://cli.github.com/manual/gh_skill) — installing, listing, previewing, updating, and publishing skills.
+- [GitHub CLI: gh skill install](https://cli.github.com/manual/gh_skill_install) — supported agent hosts, user/project scope, discovery, and version pinning.
+- [GitHub CLI: gh skill publish](https://cli.github.com/manual/gh_skill_publish) — skill validation and GitHub release publication.
 
 ## Engineering practice
 
 - [OpenAI: Harness engineering](https://openai.com/index/harness-engineering/) — repository knowledge as a source of truth, progressive disclosure, enforceable feedback loops, and avoiding monolithic instruction files.
 - [OpenAI: Using skills to accelerate OSS maintenance](https://developers.openai.com/blog/skills-agents-sdk) — practical use of repository-local skills, AGENTS.md, scripts, and GitHub Actions.
-- [OpenAI: Package your plugin](https://developers.openai.com/plugins/build/plugins) — current packaging model for distributing skills and optional MCP or hook components.
 
 ## Security
 
+- [GitHub Copilot CLI: Adding agent skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) — explicit warning that skills are not verified by GitHub and should be previewed before installation.
 - [OpenAI: MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) — approval defaults, reviewing shared data, and choosing trusted servers.
 - [Model Context Protocol: Current specification](https://modelcontextprotocol.io/specification/2026-07-28) — protocol security principles covering user consent, data privacy, and tool safety.
 

@@ -1,6 +1,6 @@
 # Agent Toolkit
 
-A personal, version-controlled collection of instructions, engineering standards, and reusable workflows for AI coding agents.
+A personal, version-controlled collection of instructions, engineering standards, and reusable skills for AI coding agents.
 
 The aim is to make agents work consistently across projects without turning every project into the same architecture or loading a large instruction manual into every session.
 
@@ -11,25 +11,15 @@ This repository separates four things:
 - **Personal instructions** in **global/AGENTS.md**: working agreements that should follow me between projects.
 - **Project instructions** in each project's **AGENTS.md**: facts, constraints, commands, and decisions that belong to that repository.
 - **Standards** in **standards/**: the longer reference material behind the personal instructions.
-- **Skills** in **.agents/skills/**: focused, on-demand workflows in the open Agent Skills format.
+- **Skills** in **skills/**: focused, distributable workflows in the open Agent Skills format.
 
 The root **AGENTS.md** applies only when an agent is working in this repository. It is not the global instruction file.
 
-## Current scope
-
-- Codex is the first installation target.
-- Skills use the open **SKILL.md** format and are kept as tool-independent as practical.
-- Tool-specific locations and limitations are documented in [Agent configuration](standards/agent-configuration.md).
-- The installation script targets Windows PowerShell and respects **CODEX_HOME**.
-- There are no MCP server definitions, automatic hooks, credentials, custom subagents, or agent orchestration in this repository.
-
-Those capabilities can be added later when a real workflow justifies them.
-
-## Install for Codex
+## Install personal instructions for Codex
 
 From a PowerShell session in the repository:
 
-1. Review [the personal instructions](global/AGENTS.md) and the skills.
+1. Review **global/AGENTS.md**.
 2. Preview the installation:
 
    ~~~powershell
@@ -42,19 +32,61 @@ From a PowerShell session in the repository:
    .\install\install-codex.ps1
    ~~~
 
-The script installs:
+The script copies **global/AGENTS.md** to **$CODEX_HOME/AGENTS.md**, or **~/.codex/AGENTS.md** when CODEX_HOME is unset.
 
-| Source | Destination |
-|---|---|
-| **global/AGENTS.md** | **$CODEX_HOME/AGENTS.md**, or **~/.codex/AGENTS.md** when CODEX_HOME is unset |
-| **.agents/skills/** | **~/.agents/skills/** |
-| **standards/** | **~/.agents/standards/** |
+Existing instructions are skipped by default. Use **-Force** only when you intend to replace an existing file; the script backs it up first. This installer currently targets Codex only.
 
-The standards directory is copied because the skills refer to it using paths relative to their own directories.
+## Install skills
 
-Existing destinations are skipped by default. Use **-Force** only when you intend to replace an existing destination. The script moves replaced destinations to timestamped backup paths first. It does not remove unrelated skills or configuration.
+GitHub now provides a CLI for installing and managing Agent Skills. This is the preferred way to distribute the skills in this repository rather than maintaining separate installation scripts for each agent.
 
-This script does not configure Claude Code, Cursor, Gemini CLI, or GitHub Copilot. See [Agent configuration](standards/agent-configuration.md) for their supported locations.
+The **gh skill** command is currently in public preview and subject to change. GitHub's current documentation requires GitHub CLI 2.90.0 or later.
+
+Check the installed CLI:
+
+~~~powershell
+gh version
+~~~
+
+Install all skills for Codex, at user scope:
+
+~~~powershell
+gh skill install gbjnewman/agent-toolkit --all --agent codex --scope user
+~~~
+
+Install them into the current repository instead:
+
+~~~powershell
+gh skill install gbjnewman/agent-toolkit --all --agent codex --scope project
+~~~
+
+The same collection can be installed for other supported agents. For example:
+
+~~~powershell
+gh skill install gbjnewman/agent-toolkit --all --agent claude-code --scope user
+gh skill install gbjnewman/agent-toolkit --all --agent cursor --scope user
+gh skill install gbjnewman/agent-toolkit --all --agent gemini-cli --scope user
+gh skill install gbjnewman/agent-toolkit --all --agent github-copilot --scope user
+~~~
+
+List and update installed skills:
+
+~~~powershell
+gh skill list
+gh skill update --all
+~~~
+
+The skills live in the top-level **skills/** directory because that is the convention recognised by GitHub's skill installation and publishing commands. They are not automatically active just because this repository is cloned.
+
+## Validate and publish skills
+
+From a local clone, validate the collection without publishing:
+
+~~~powershell
+gh skill publish --dry-run
+~~~
+
+When the collection is ready to be released, **gh skill publish** can create a versioned GitHub release and add the **agent-skills** repository topic. Publishing creates a public release; do not run it until a version and release are intended.
 
 ## Repository layout
 
@@ -67,20 +99,17 @@ agent-toolkit/
 ├── standards/
 │   ├── agent-configuration.md
 │   ├── working-method.md
-│   ├── security.md
-│   └── coding/
-│       ├── README.md
-│       ├── general.md
-│       ├── commenting.md
-│       ├── cpp.md
-│       ├── go.md
-│       └── vimscript.md
-├── .agents/
-│   └── skills/
-│       ├── coding-style/
-│       ├── repository-investigation/
-│       ├── code-review/
-│       └── implementation-verification/
+│   └── security.md
+├── skills/
+│   ├── coding-style/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   ├── repository-investigation/
+│   │   └── SKILL.md
+│   ├── code-review/
+│   │   └── SKILL.md
+│   └── implementation-verification/
+│       └── SKILL.md
 ├── templates/
 │   └── AGENTS.md
 ├── install/
@@ -101,7 +130,7 @@ The initial coding observations are based on examples in existing repositories:
 
 The profiles distinguish observed formatting from broader preferences. They do not turn project-specific architecture decisions into universal rules. The C++ profile records only the limited conventions supported by the inspected sample. There is not yet a representative user-authored Go sample from which to derive a personal Go style.
 
-The general preference is to preserve an existing codebase's conventions, use readable names, and favour the smallest straightforward implementation that solves the actual problem. See [coding standards](standards/coding/README.md).
+The detailed profiles are packaged with the **coding-style** skill in **skills/coding-style/references/**. The general preference is to preserve an existing codebase's conventions, use readable names, and favour the smallest straightforward implementation that solves the actual problem.
 
 ## How the collection should evolve
 
