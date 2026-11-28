@@ -1,33 +1,20 @@
-# Go conventions
+# Go baseline
 
-Evidence: the inspected media-acquisition source and its tests. This is an initial profile, not a claim that every Go project should use the same design.
+This is a language baseline, not a personal Go style profile. There is not yet a representative user-authored Go code sample from which to infer personal conventions.
 
 ## Formatting
 
 - Run gofmt on changed Go files.
-- Use Go's normal tab-based formatting.
+- Use Go's standard formatting rather than manually imposing another indentation or alignment style.
 - Preserve the repository's existing file and package organisation.
 
-## Naming and declarations
+## Project conventions
 
-- Use descriptive lower-camel-case names for unexported identifiers.
-- Use Go's conventional initialism casing, such as ID and URL.
-- Use structs with explicit fields and JSON tags when mapping external data.
-- Prefer clear, concrete types over unnecessary generic wrappers.
+- Read the project's AGENTS.md and inspect nearby Go files before editing.
+- Follow the project's established package, naming, error-handling, and testing conventions.
+- Use standard Go idioms and the standard library where they are sufficient.
+- Do not infer a personal preference for panic, interfaces, generics, package layout, or test structure without better evidence.
 
-## Errors and boundaries
+## Verification
 
-- Return errors from reusable helpers when the caller can reasonably handle them.
-- Handle fatal errors at the program boundary.
-- Do not infer that panic is the preferred general error-handling style merely because the inspected small command-line example uses it in main.
-- Set appropriate timeouts for network clients and handle non-success HTTP responses.
-
-## Tests
-
-The inspected tests use the standard testing package and temporary directories. Prefer tests that are deterministic and do not require Steam or another external service when the behavior can be tested locally.
-
-Run the repository's documented test command. For Go packages, go test ./... is a useful broad check when it matches the repository's layout and dependencies.
-
-## Comments
-
-The inspected source uses section banners for major groups and short comments before logical blocks. See commenting.md for the broader commenting preferences.
+Use the test and build commands documented by the project. For ordinary Go module repositories, go test ./... is a useful broad test command when it matches the repository's layout and dependencies.

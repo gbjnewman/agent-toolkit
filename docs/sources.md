@@ -38,11 +38,12 @@ The links below are the primary documentation and examples used to establish the
 
 ## User coding examples inspected
 
-These are examples used to derive the initial coding profiles. They are not treated as specifications for every future project.
+These examples were inspected to derive the initial coding observations. They are not treated as specifications for every future project.
 
-- [Go acquisition program](https://github.com/gbjnewman/media-acquisition/blob/main/main.go) and [its tests](https://github.com/gbjnewman/media-acquisition/blob/main/main_test.go).
 - [C++ SDL application entry point](https://github.com/gbjnewman/sdl3_app_base/blob/main/code/main.cpp).
+- [CMake configuration](https://github.com/gbjnewman/sdl3_app_base/blob/main/CMakeLists.txt).
 - [Vim configuration](https://github.com/gbjnewman/dotfiles/blob/main/vim/.vim/vimrc).
+- [Windows batch aliases](https://github.com/gbjnewman/dotfiles/blob/main/cmd/bat/alias.bat).
 - [Neovim configuration](https://github.com/gbjnewman/dotfiles/blob/main/neovim/init.vim).
 
 The code profiles state the limits of the available evidence. They should be revised when additional representative examples or explicit preferences establish a more reliable convention.

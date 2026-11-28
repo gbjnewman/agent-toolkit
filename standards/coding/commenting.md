@@ -1,6 +1,6 @@
 # Commenting conventions
 
-These preferences are based on the user's existing Vimscript configuration and the comments in the accepted Go acquisition example.
+These observations are based on the user's existing Vimscript configuration, CMake configuration, and Windows batch script.
 
 ## Purpose
 
@@ -25,11 +25,13 @@ Do not use comments to repeat an obvious statement of what the next line does.
 
 ## Grouping
 
-The inspected files use visible section dividers to separate larger areas. This is a useful convention when a file has several distinct sections, but it is not mandatory for every file.
+The inspected files use visible section dividers to separate larger areas:
 
-For example, the Go source uses section labels framed by repeated comment characters, while the Vim configuration uses the same general idea with Vimscript comment markers.
+- The CMake file uses uppercase section labels.
+- The Vim configuration uses repeated comment characters and descriptive section names.
+- The batch script uses short REM comments before logical blocks.
 
-Use section banners when they improve navigation. Do not add decorative dividers to every small module.
+This is a useful navigation convention for files with several distinct sections, but it is not mandatory for every file. Use the comment syntax and conventions of the language.
 
 ## Comment density
 

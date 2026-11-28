@@ -8,19 +8,19 @@ The aim is to make agents work consistently across projects without turning ever
 
 This repository separates four things:
 
-- **Personal instructions** in `global/AGENTS.md`: working agreements that should follow me between projects.
-- **Project instructions** in each project's `AGENTS.md`: facts, constraints, commands, and decisions that belong to that repository.
-- **Standards** in `standards/`: the longer reference material behind the personal instructions.
-- **Skills** in `.agents/skills/`: focused, on-demand workflows in the open Agent Skills format.
+- **Personal instructions** in **global/AGENTS.md**: working agreements that should follow me between projects.
+- **Project instructions** in each project's **AGENTS.md**: facts, constraints, commands, and decisions that belong to that repository.
+- **Standards** in **standards/**: the longer reference material behind the personal instructions.
+- **Skills** in **.agents/skills/**: focused, on-demand workflows in the open Agent Skills format.
 
-The root `AGENTS.md` applies only when an agent is working in this repository. It is not the global instruction file.
+The root **AGENTS.md** applies only when an agent is working in this repository. It is not the global instruction file.
 
 ## Current scope
 
 - Codex is the first installation target.
-- Skills use the open `SKILL.md` format and are kept as tool-independent as practical.
+- Skills use the open **SKILL.md** format and are kept as tool-independent as practical.
 - Tool-specific locations and limitations are documented in [Agent configuration](standards/agent-configuration.md).
-- The installation script targets Windows PowerShell and respects `CODEX_HOME`.
+- The installation script targets Windows PowerShell and respects **CODEX_HOME**.
 - There are no MCP server definitions, automatic hooks, credentials, custom subagents, or agent orchestration in this repository.
 
 Those capabilities can be added later when a real workflow justifies them.
@@ -32,33 +32,33 @@ From a PowerShell session in the repository:
 1. Review [the personal instructions](global/AGENTS.md) and the skills.
 2. Preview the installation:
 
-   ```powershell
+   ~~~powershell
    .\install\install-codex.ps1 -WhatIf
-   ```
+   ~~~
 
 3. Install:
 
-   ```powershell
+   ~~~powershell
    .\install\install-codex.ps1
-   ```
+   ~~~
 
 The script installs:
 
 | Source | Destination |
 |---|---|
-| `global/AGENTS.md` | `$CODEX_HOME/AGENTS.md`, or `~/.codex/AGENTS.md` when `CODEX_HOME` is unset |
-| `.agents/skills/*` | `~/.agents/skills/*` |
-| `standards/*` | `~/.agents/standards/*` |
+| **global/AGENTS.md** | **$CODEX_HOME/AGENTS.md**, or **~/.codex/AGENTS.md** when CODEX_HOME is unset |
+| **.agents/skills/** | **~/.agents/skills/** |
+| **standards/** | **~/.agents/standards/** |
 
 The standards directory is copied because the skills refer to it using paths relative to their own directories.
 
-Existing destinations are skipped by default. Use `-Force` only when you intend to replace an existing destination. The script moves replaced destinations to timestamped backup paths first. It does not remove unrelated skills or configuration.
+Existing destinations are skipped by default. Use **-Force** only when you intend to replace an existing destination. The script moves replaced destinations to timestamped backup paths first. It does not remove unrelated skills or configuration.
 
 This script does not configure Claude Code, Cursor, Gemini CLI, or GitHub Copilot. See [Agent configuration](standards/agent-configuration.md) for their supported locations.
 
 ## Repository layout
 
-```text
+~~~text
 agent-toolkit/
 ├── AGENTS.md
 ├── README.md
@@ -87,17 +87,19 @@ agent-toolkit/
 │   └── install-codex.ps1
 └── docs/
     └── sources.md
-```
+~~~
 
 ## Coding standards: evidence, not guesswork
 
-The initial coding profiles are based on examples in existing repositories:
+The initial coding observations are based on examples in existing repositories:
 
-- Go: [media-acquisition/main.go](https://github.com/gbjnewman/media-acquisition/blob/main/main.go) and its tests.
-- C++: [sdl3_app_base/code/main.cpp](https://github.com/gbjnewman/sdl3_app_base/blob/main/code/main.cpp).
+- C++ formatting: [sdl3_app_base/code/main.cpp](https://github.com/gbjnewman/sdl3_app_base/blob/main/code/main.cpp).
+- CMake and section comments: [sdl3_app_base/CMakeLists.txt](https://github.com/gbjnewman/sdl3_app_base/blob/main/CMakeLists.txt).
 - Vimscript: [dotfiles/vim/.vim/vimrc](https://github.com/gbjnewman/dotfiles/blob/main/vim/.vim/vimrc).
+- Windows batch and comments: [dotfiles/cmd/bat/alias.bat](https://github.com/gbjnewman/dotfiles/blob/main/cmd/bat/alias.bat).
+- Neovim configuration: [dotfiles/neovim/init.vim](https://github.com/gbjnewman/dotfiles/blob/main/neovim/init.vim).
 
-The profiles distinguish observed formatting from broader preferences. They do not turn project-specific architecture decisions into universal rules. In particular, the C++ profile records only the limited conventions supported by the inspected sample.
+The profiles distinguish observed formatting from broader preferences. They do not turn project-specific architecture decisions into universal rules. The C++ profile records only the limited conventions supported by the inspected sample. There is not yet a representative user-authored Go sample from which to derive a personal Go style.
 
 The general preference is to preserve an existing codebase's conventions, use readable names, and favour the smallest straightforward implementation that solves the actual problem. See [coding standards](standards/coding/README.md).
 

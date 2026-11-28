@@ -14,10 +14,10 @@ These standards describe preferences and conventions that can reasonably be reus
 | Profile | Evidence | What it covers |
 |---|---|---|
 | General | Repeated preference | Readability, simplicity, existing project conventions, scope control |
-| Commenting | Observed in Go and Vimscript examples | Comment purpose, tone, grouping, and density |
-| Go | Observed in media-acquisition source and tests | Formatting, naming, types, and test patterns |
+| Commenting | Observed in Vimscript, CMake, and Windows batch examples | Comment purpose, tone, grouping, and density |
 | C++ | Limited sample in sdl3_app_base | Formatting observations only; no general architecture rule |
 | Vimscript | Observed in dotfiles | Variable scope, continuation layout, and comment grouping |
+| Go | No representative user-authored sample confirmed | Go tooling baseline only; no personal style rules asserted |
 
 ## Important boundary
 
