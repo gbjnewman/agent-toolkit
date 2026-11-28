@@ -10,7 +10,7 @@ This document records the main configuration mechanisms and their current locati
 |---|---|---|
 | Personal instructions | Defaults that apply across the user's projects | Stable working preferences and general engineering agreements |
 | Project instructions | Context and constraints for one repository or directory | Project purpose, build/test commands, architecture, local conventions, boundaries |
-| Skills | Reusable, task-specific workflows loaded when relevant | A repeatable procedure with a clear trigger and useful supporting resources |
+| Skills | Reusable, task-specific workflows discovered and loaded when relevant by compatible agents | A repeatable procedure with a clear trigger and useful supporting resources |
 | Prompts or commands | Reusable task templates or explicit entry points | A prompt that is useful to invoke manually and is specific to a tool |
 | Subagents | Separate agent instances with delegated work and context | Independent tasks that can be performed in parallel and reviewed separately |
 | Hooks | Scripts run at defined agent lifecycle events | Deterministic checks or guardrails that must run at a specific point |
