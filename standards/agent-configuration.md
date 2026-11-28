@@ -44,8 +44,8 @@ Agent Skills is an open format. A skill is a directory containing a required SKI
 
 The required YAML frontmatter includes:
 
-- name: a unique identifier using lowercase letters, numbers, and single hyphens; it must match the skill directory name and satisfy the specification's length limit.
-- description: a concise description of what the skill does and when it should be considered.
+- **name:** 1–64 characters; lowercase letters, numbers, and hyphens only. It must not start or end with a hyphen, contain consecutive hyphens, or differ from the parent directory name.
+- **description:** non-empty and no more than 1024 characters. It describes what the skill does and when the agent should consider using it.
 
 The description is a routing hint. Make it specific enough that the agent can distinguish relevant requests from unrelated ones. Put the actual procedure in the body. Keep detailed reference material in supporting files and load it only when needed.
 
@@ -60,11 +60,12 @@ This repository is a standalone skills collection, so its distributable packages
 
 ## GitHub CLI: gh skill
 
-GitHub's CLI now provides commands to install, list, preview, update, search, validate, and publish Agent Skills.
+GitHub's CLI provides commands to search, preview, install, list, update, validate, and publish Agent Skills.
 
 Examples:
 
 ~~~powershell
+gh skill preview gbjnewman/agent-toolkit coding-style
 gh skill install gbjnewman/agent-toolkit --all --agent codex --scope user
 gh skill list
 gh skill update --all
@@ -72,6 +73,8 @@ gh skill publish --dry-run
 ~~~
 
 The install command can target a supported agent and either user or project scope. It supports Codex, Claude Code, Cursor, Gemini CLI, GitHub Copilot, and many other agent hosts. Use the documented host identifier, such as codex, claude-code, cursor, gemini-cli, or github-copilot.
+
+Installed skills include source-tracking metadata in their frontmatter. GitHub CLI uses this metadata to identify the upstream source and detect updates. Skills can be pinned to a version or commit when reproducibility is more important than automatically following the latest revision.
 
 The gh skill command is currently in public preview and subject to change. GitHub's current documentation requires GitHub CLI 2.90.0 or later.
 
