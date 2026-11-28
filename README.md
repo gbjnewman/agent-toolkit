@@ -15,6 +15,17 @@ This repository separates four things:
 
 The root **AGENTS.md** applies only when an agent is working in this repository. It is not the global instruction file.
 
+## Skills in this repository
+
+| Skill | Purpose | When to use it |
+|---|---|---|
+| [coding-style](skills/coding-style/SKILL.md) | Apply documented coding and commenting preferences without overriding local project conventions | When writing or modifying source code |
+| [repository-investigation](skills/repository-investigation/SKILL.md) | Conduct a read-only investigation of an existing codebase | Before substantial work in an unfamiliar repository, or when asked to audit it |
+| [code-review](skills/code-review/SKILL.md) | Review a proposed change for defects, regressions, and security problems | When asked to review a diff or pull request |
+| [implementation-verification](skills/implementation-verification/SKILL.md) | Inspect the final diff and run relevant checks | After implementation, or when asked whether a change works |
+
+Skills are loaded when relevant; they are not a collection of agents or personas.
+
 ## Install personal instructions for Codex
 
 From a PowerShell session in the repository:
@@ -38,7 +49,7 @@ Existing instructions are skipped by default. Use **-Force** only when you inten
 
 ## Install skills
 
-GitHub now provides a CLI for installing and managing Agent Skills. This is the preferred way to distribute the skills in this repository rather than maintaining separate installation scripts for each agent.
+GitHub provides a CLI for installing and managing Agent Skills. This is the preferred way to distribute the skills in this repository rather than maintaining separate installation scripts for each agent.
 
 The **gh skill** command is currently in public preview and subject to change. GitHub's current documentation requires GitHub CLI 2.90.0 or later.
 
@@ -46,6 +57,12 @@ Check the installed CLI:
 
 ~~~powershell
 gh version
+~~~
+
+Preview a skill before installing it:
+
+~~~powershell
+gh skill preview gbjnewman/agent-toolkit coding-style
 ~~~
 
 Install all skills for Codex, at user scope:
@@ -130,7 +147,7 @@ The initial coding observations are based on examples in existing repositories:
 
 The profiles distinguish observed formatting from broader preferences. They do not turn project-specific architecture decisions into universal rules. The C++ profile records only the limited conventions supported by the inspected sample. There is not yet a representative user-authored Go sample from which to derive a personal Go style.
 
-The detailed profiles are packaged with the **coding-style** skill in **skills/coding-style/references/**. The general preference is to preserve an existing codebase's conventions, use readable names, and favour the smallest straightforward implementation that solves the actual problem.
+The detailed profiles are packaged with the **coding-style** skill in [skills/coding-style/references/](skills/coding-style/references/). The general preference is to preserve an existing codebase's conventions, use readable names, and favour the smallest straightforward implementation that solves the actual problem.
 
 ## How the collection should evolve
 
