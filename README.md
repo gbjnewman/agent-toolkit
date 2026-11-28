@@ -19,7 +19,7 @@ The root **AGENTS.md** applies only when an agent is working in this repository.
 | Skill | Purpose |
 |---|---|
 | [coding-style](skills/coding-style/SKILL.md) | Apply coding and commenting preferences while respecting project conventions |
-| [repository-investigation](skills/repository-investigation/SKILL.md) | Investigate or audit an existing repository |
+| [repository-investigation](skills/repository-investigation/SKILL.md) | Investigate or audit an existing codebase |
 | [code-review](skills/code-review/SKILL.md) | Review a proposed change for defects, regressions, and security problems |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Inspect an implementation and run relevant checks |
 
@@ -79,14 +79,14 @@ gh skill install gbjnewman/agent-toolkit --all --agent github-copilot --scope us
 
 List installed skills and check for updates:
 
-~~~powershell
+~~~
 gh skill list
 gh skill update --dry-run
 ~~~
 
 To update interactively:
 
-~~~powershell
+~~~
 gh skill update
 ~~~
 
@@ -96,16 +96,8 @@ The skills live in the top-level **skills/** directory because that is the conve
 
 From a local clone, validate the collection without publishing:
 
-~~~powershell
+~~~
 gh skill publish --dry-run
 ~~~
 
 When the collection is ready, **gh skill publish** can create a versioned GitHub release and add the **agent-skills** repository topic. Publishing creates a public release; do not run it until a version and release are intended.
-
-## Coding style
-
-The current coding preferences are contained in the **coding-style** skill and its references. They are self-contained. Project-specific instructions and the conventions already established in a project take precedence.
-
-## Maintenance
-
-Edit these files when preferences or workflows change. Keep the current configuration; do not maintain a separate history of how preferences were developed.
